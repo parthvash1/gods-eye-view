@@ -13,7 +13,14 @@ import { createControls } from './controls.js';
 import { createIngestion } from './ingestion.js';
 import { createState } from './state.js';
 
-/** Construct one layer with its own scene state and supplied application services. */
+/**
+ * Construct one layer with its own scene state and supplied application services.
+ *
+ * Its context rim is a renderer draw set (`drawOf(viewer)`) and its flights
+ * go through `cameraOf`. Given a Cesium viewer of a consumer's own, with no
+ * renderer bound, the consumer loads the package's `./render/cesium/unbound`
+ * export first.
+ */
 export function createAwarenessLayer({ services, source }) {
   const state = createState({ services });
   const parts = {};
